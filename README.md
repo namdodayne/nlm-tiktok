@@ -36,7 +36,23 @@ Tool **không bao giờ tự đăng**. Nó cho bạn xem trước (kênh nào, c
 
 Khi TikTok hoặc Google đòi đăng nhập hay CAPTCHA, tool dừng lại và chờ bạn tự làm. Nó không cố vượt qua.
 
-## Bắt đầu
+## Cách nhanh: để trợ lý tự cài
+
+Mở trợ lý AI (Antigravity, Claude Code...) và dán đoạn sau:
+
+```text
+Cài giúp tôi skill nlm-tiktok từ https://github.com/namdodayne/nlm-tiktok
+
+1. Clone repo về một thư mục cố định, rồi đọc SKILL.md và docs/TECHNICAL.md (mục cài đặt).
+2. Kiểm tra máy đã có uv và ffmpeg chưa. Thiếu thì cài (Mac: brew; Windows: winget), báo tôi trước khi cài.
+3. Trong thư mục repo, chạy `uv sync`, rồi `uv tool install notebooklm-py`.
+4. Đặt thư mục repo thành skill của bạn: chép hoặc tạo liên kết vào thư mục skills của trợ lý này, tên `nlm-tiktok`. Không biết thư mục đó ở đâu thì hỏi tôi.
+5. Chạy `uv run nlm-tiktok doctor --for all`, rồi báo tôi mục nào còn thiếu kèm lệnh sửa.
+6. Việc cần tôi tự làm: chạy `notebooklm login` (đăng nhập Google), và nếu dùng Buffer thì tự dán API key vào file .env (chép từ .env.example). Hướng dẫn tôi từng bước, đừng bảo tôi dán key vào chat và đừng đọc giá trị trong .env.
+7. Không tạo video, không đăng bài và không tạo bản nháp khi tôi chưa yêu cầu. Cuối cùng tóm tắt những gì đã cài và những gì chưa kiểm được.
+```
+
+## Bắt đầu (làm tay)
 
 Bạn cần máy Mac hoặc Windows và một trợ lý AI chạy được lệnh (ví dụ Antigravity, [Claude Code](https://claude.com/claude-code)).
 
