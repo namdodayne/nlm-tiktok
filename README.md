@@ -1,4 +1,18 @@
-# nlm-tiktok
+<div align="center">
+
+<img src="assets/logo.svg" alt="nlm-tiktok" width="520">
+
+**Nói chủ đề, nhận video TikTok. Bạn duyệt rồi mới đăng.**
+
+[![License: MIT](https://img.shields.io/badge/license-MIT-7c5cff.svg)](LICENSE)
+![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-ff4d8d.svg)
+![macOS | Windows](https://img.shields.io/badge/macOS%20%7C%20Windows-chưa%20thử%20Windows-lightgrey.svg)
+
+<img src="assets/demo.gif" alt="Video ví dụ" width="220">
+
+*Video ví dụ do tool tạo: ["Vì sao ngáp lại lây"](assets/demo.mp4) · [bài đã đăng trên TikTok](https://tiktok.com/@mac_stidio/video/7716498941101165844)*
+
+</div>
 
 Biến một chủ đề thành video TikTok, rồi đăng lên TikTok, gần như không cần tự tay làm các bước. Bạn chỉ cần nói với trợ lý AI (ví dụ Claude Code) bạn muốn video về gì.
 

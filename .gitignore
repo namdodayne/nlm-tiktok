@@ -2,6 +2,7 @@
 out/
 posts/
 *.mp4
+!assets/demo.mp4
 *.mov
 *.wav
 *.mp3
