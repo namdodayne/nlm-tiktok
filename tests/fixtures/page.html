@@ -1,0 +1,24 @@
+<!doctype html><meta charset="utf-8"><title>fixture</title>
+<body><div id="app"></div>
+<script>
+const mode = new URLSearchParams(location.search).get('mode') || 'ready';
+const app = document.getElementById('app');
+function ready() {
+  app.innerHTML = '<input type="file" id="f"><div class="public-DraftEditor-content"><div contenteditable="true" id="ed"></div></div>' +
+    '<div data-e2e="aigc"><button role="switch" aria-checked="false" id="ai">AI</button></div><div id="st"></div>' +
+    (mode === 'nopost' ? '' : '<button data-e2e="post_video_button" id="post">Post</button>');
+  document.getElementById('f').onchange = () => setTimeout(() => {
+    document.getElementById('st').innerHTML = '<span>Uploaded (1 MB)</span>'; }, 200);
+  const ai = document.getElementById('ai');
+  ai.onclick = () => ai.setAttribute('aria-checked', 'true');
+  const ed = document.getElementById('ed');
+  if (mode === 'mangle') ed.addEventListener('input', () => { ed.textContent = 'garbled'; });
+  const post = document.getElementById('post');
+  if (post) post.onclick = () => fetch('/click', {method: 'POST'}).then(() => {
+    if (mode !== 'nosuccess') document.body.insertAdjacentHTML('beforeend', '<div role="dialog">Your video is being uploaded</div>');
+  });
+}
+if (mode === 'login') { app.innerHTML = '<form><input type="password"></form>'; setTimeout(ready, 1500); }
+else if (mode === 'challenge') app.innerHTML = '<div id="captcha-verify-container">Verify</div>';
+else ready();
+</script></body>

@@ -1,0 +1,23 @@
+# generated media / outputs
+out/
+posts/
+*.mp4
+*.mov
+*.wav
+*.mp3
+# secrets / sessions
+.env
+.env.*
+!.env.example
+*.cookies
+storage_state.json
+browser-profile/
+.claude/settings.local.json
+# local scratch
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+.codegraph/
+*.egg-info/
+dist/
