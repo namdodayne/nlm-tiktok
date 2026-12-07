@@ -5,7 +5,7 @@ description: Tạo video TikTok bằng NotebookLM rồi đăng qua Buffer, đăn
 
 # nlm-tiktok
 
-Trả lời bằng tiếng Việt. Mọi lệnh chạy từ thư mục chứa file này: `uv run nlm-tiktok <lệnh>` (Windows và macOS giống nhau). Chưa cài: đọc `README.md`. Kiểm tra môi trường trước: `uv run nlm-tiktok doctor --for <create|edit|buffer|browser|manual>`.
+Trả lời bằng tiếng Việt. Mọi lệnh chạy từ thư mục chứa file này: `uv run nlm-tiktok <lệnh>` (Windows và macOS giống nhau). Chưa cài: đọc `docs/TECHNICAL.md`. Kiểm tra môi trường trước: `uv run nlm-tiktok doctor --for <create|edit|buffer|browser|manual>`.
 
 ## Chọn đường
 

@@ -1,67 +1,62 @@
 # nlm-tiktok
 
-Agent skill (`SKILL.md`) + CLI Python: tạo video TikTok bằng NotebookLM, rồi đăng theo một trong ba cách:
+Biến một chủ đề thành video TikTok, rồi đăng lên TikTok, gần như không cần tự tay làm các bước. Bạn chỉ cần nói với trợ lý AI (ví dụ Claude Code) bạn muốn video về gì.
 
-| Đường | Lệnh | Ghi chú |
+## Nó làm được gì?
+
+1. **Tạo video.** Bạn đưa chủ đề, ví dụ "vì sao ngáp lại lây". [NotebookLM](https://notebooklm.google.com) của Google tìm tài liệu, rồi làm một video dọc ngắn bằng tiếng Việt, kèm sẵn caption và hashtag.
+2. **Chỉnh sửa (không bắt buộc).** Cắt bớt, đổi giọng đọc, thêm nhạc nền. Chỉ làm khi bạn yêu cầu. Mặc định video giữ nguyên như NotebookLM tạo.
+3. **Đăng.** Chọn một trong ba cách:
+
+| Cách | Hợp với ai | Cần gì |
 |---|---|---|
-| Buffer | `buffer publish` | Tải file trực tiếp lên Buffer qua API, tạo draft/đăng sau `--confirm`. Cần `BUFFER_API_KEY`. |
-| Trình duyệt | `browser publish` | Playwright, profile đã đăng nhập. Người dùng tự xử lý đăng nhập/CAPTCHA. |
-| Tự đăng | `manual` | Gói video + caption + hướng dẫn, không dùng mạng. |
+| **Buffer** | Muốn đăng tự động, hẹn giờ, hoặc để bản nháp xem trước | Tài khoản [Buffer](https://buffer.com) đã nối TikTok, và một "API key" |
+| **Trình duyệt** | Không dùng Buffer | Tự đăng nhập TikTok trên cửa sổ trình duyệt hiện ra |
+| **Tự đăng** | Muốn tự bấm đăng trên điện thoại | Không cần gì thêm; tool gói sẵn video, caption và hướng dẫn |
 
-Mặc định dùng video NotebookLM nguyên bản. Cắt, đổi giọng, thêm nhạc là lệnh `edit` riêng, chỉ chạy khi cần. Không có bước nào đăng nếu chưa có `--confirm`.
+## Luôn hỏi bạn trước khi đăng
 
-## Cài đặt
+Tool **không bao giờ tự đăng**. Nó cho bạn xem trước (kênh nào, caption gì, video nào), và chỉ đăng khi bạn đồng ý. Với Buffer, mặc định chỉ tạo **bản nháp**; muốn đăng thật bạn phải nói rõ "đăng ngay".
 
-Cần: [uv](https://docs.astral.sh/uv/), FFmpeg (có `ffprobe`), Python ≥3.10 (uv tự lo).
+Khi TikTok hoặc Google đòi đăng nhập hay CAPTCHA, tool dừng lại và chờ bạn tự làm. Nó không cố vượt qua.
 
-| | macOS | Windows (PowerShell) |
-|---|---|---|
-| uv | `brew install uv` | `winget install astral-sh.uv` |
-| FFmpeg | `brew install ffmpeg` | `winget install Gyan.FFmpeg` |
+## Bắt đầu
 
-```
-uv sync                                  # lõi, không phụ thuộc ngoài
-uv sync --extra browser                  # thêm Playwright (đường trình duyệt)
-uv run playwright install chromium       # hoặc dùng Chrome có sẵn
-uv sync --extra voice                    # thêm edge-tts (giọng NamMinh)
-uv tool install notebooklm-py            # NotebookLM CLI (cần cho `create`)
-notebooklm login                         # người dùng tự đăng nhập Google
-uv run nlm-tiktok doctor --for all       # kiểm tra, in đúng lệnh còn thiếu
-```
+Bạn cần máy Mac hoặc Windows và một trợ lý AI chạy được lệnh (ví dụ [Claude Code](https://claude.com/claude-code)).
 
-## Cấu hình và bí mật
+1. Cài hai công cụ nền: `uv` và `ffmpeg`.
+   - Mac: `brew install uv ffmpeg`
+   - Windows (PowerShell): `winget install astral-sh.uv` rồi `winget install Gyan.FFmpeg`
+2. Tải thư mục này về, mở terminal trong đó và gõ `uv sync`.
+3. Đăng nhập NotebookLM một lần: `uv tool install notebooklm-py`, rồi `notebooklm login` (một cửa sổ mở ra để bạn đăng nhập Google).
+4. Cho trợ lý AI biết thư mục này là một "skill". Với Claude Code: chép hoặc tạo liên kết thư mục này vào `~/.claude/skills/nlm-tiktok`.
+5. Gõ `uv run nlm-tiktok doctor --for all`. Tool kiểm tra máy bạn và in đúng lệnh còn thiếu.
 
-Sao `.env.example` thành `.env` rồi chạy `uv run --env-file .env nlm-tiktok ...` (hoặc đặt biến môi trường theo cách của hệ điều hành). Khóa chỉ đọc từ môi trường: không có tham số dòng lệnh nhận khóa, không ghi khóa vào log hay file kết quả. Cookie TikTok nằm trong profile trình duyệt ngoài repo (macOS `~/Library/Application Support/nlm-tiktok`, Windows `%LOCALAPPDATA%\nlm-tiktok`, Linux `~/.local/share/nlm-tiktok`; đổi bằng `NLM_TIKTOK_PROFILE`). `.gitignore` chặn `.env`, video, âm thanh và `posts/`.
+**Chỉ cần Buffer:** vào Buffer → Settings → API, tạo key (tick quyền đọc tài khoản, đọc/ghi file, đọc/ghi bài). Chép `.env.example` thành `.env` và dán key vào sau `BUFFER_API_KEY=`. File `.env` không bao giờ được đưa lên GitHub.
 
-## Dùng nhanh
+## Cách dùng
 
-```
-uv run nlm-tiktok create "quy tắc 20-20-20 cho mắt"        # -> posts/<ngày>-<slug>/
-uv run nlm-tiktok buffer channels
-uv run nlm-tiktok buffer publish --video posts/X/video.mp4 --caption-file posts/X/caption.txt --channel "tên kênh"
-uv run nlm-tiktok buffer publish ... --confirm             # sau khi xem bản xem trước
-uv run nlm-tiktok buffer status --video posts/X/video.mp4
-```
+Chỉ cần nói với trợ lý AI, ví dụ:
 
-Mã thoát: 0 xong · 1 lỗi · 3 chờ `--confirm` · 4 không rõ kết quả (không chạy lại mù) · 5 cần người (đăng nhập/CAPTCHA/giao diện đổi). Chi tiết từng đường: thư mục `references/`.
+- "Làm video TikTok về quy tắc 20-20-20 cho mắt."
+- "Cắt 3 giây đầu rồi tạo bản nháp trên Buffer."
+- "Đóng gói video này để tôi tự đăng."
+- "Bài hôm qua đã đăng chưa?"
 
-## Dùng như agent skill
+Trợ lý sẽ chọn bước phù hợp, đưa bạn xem trước và hỏi trước khi đăng.
 
-Trỏ agent tới thư mục này (Claude: copy hoặc symlink vào `~/.claude/skills/nlm-tiktok`, hoặc `~/.agents/skills/`). Agent đọc `SKILL.md`, chọn đường và gọi CLI.
+## Cần biết
 
-Buffer MCP là đường phụ: công cụ `create_post` chỉ nhận URL công khai, không nhận file; xem `references/publish-buffer.md`.
+- Việc tạo video mất vài phút đến vài chục phút.
+- Tool không cam kết chạy trơn tru 100%: đăng nhập, CAPTCHA, hoặc TikTok đổi giao diện đều có thể bắt bạn can thiệp.
+- Chưa thử trên Windows. Đường đăng bằng trình duyệt chưa thử trên TikTok thật; đường Buffer đã thử với Buffer thật (tải lên, nháp, đăng).
+- Video do AI tạo nên được gắn nhãn "nội dung do AI tạo". Tool tự bật nhãn này khi đăng qua Buffer.
+- Nhạc có giấy phép (như CC BY) phải ghi credit trong caption.
 
-## Kiểm thử
+## Dành cho người làm kỹ thuật
 
-```
-uv run python -m unittest discover -s tests
-```
+Chi tiết lệnh, cấu hình, mã thoát, cấu trúc mã và cách chạy test: [docs/TECHNICAL.md](docs/TECHNICAL.md). Hướng dẫn cho agent: [SKILL.md](SKILL.md).
 
-Test dùng server HTTP giả (Buffer, TTS), lệnh `notebooklm` giả và trang HTML cục bộ (trình duyệt). Chưa kiểm: Windows, Buffer thật (upload + đăng), TikTok thật, NotebookLM đầu–cuối. Không test nào đăng bài công khai.
+## Giấy phép
 
-## Giới hạn
-
-- Google/TikTok có thể đòi đăng nhập hoặc CAPTCHA bất cứ lúc nào; luồng không đảm bảo chạy hoàn toàn không cần người.
-- Selector TikTok Studio là phỏng đoán chưa kiểm trực tiếp; khi giao diện đổi, lệnh dừng trước khi bấm Đăng.
-- Buffer: video ≤100 MB (một request). Kênh TikTok có thể chỉ cho phép chế độ nhắc (notification) tùy cấu hình Buffer.
-- Đổi giọng thay toàn bộ âm thanh; không tách nhạc nền.
+[MIT](LICENSE).

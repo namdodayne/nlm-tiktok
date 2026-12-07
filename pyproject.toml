@@ -3,6 +3,7 @@ name = "nlm-tiktok"
 version = "0.1.0"
 description = "Agent-driven NotebookLM video -> TikTok pipeline (Buffer, browser, or manual export)"
 requires-python = ">=3.10"
+license = "MIT"
 dependencies = []
 
 [project.optional-dependencies]
