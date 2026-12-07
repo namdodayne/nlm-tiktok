@@ -12,7 +12,7 @@ Nói chủ đề, nhận video. Bạn duyệt rồi mới đăng.
 
 <img src="assets/demo.gif" alt="Video ví dụ" width="220">
 
-*Ví dụ do tool tạo từ chủ đề "kỹ thuật đầu bút chì khi thi TOEIC": [xem video đầy đủ](assets/demo.mp4)*
+*Ví dụ do tool tạo từ chủ đề "kỹ thuật đầu bút chì khi thi TOEIC": [xem video đầy đủ](assets/demo.mp4) · [bài đã đăng trên TikTok](https://www.tiktok.com/@mac_stidio/video/7716418183367789844)*
 
 </div>
 
