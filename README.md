@@ -2,7 +2,9 @@
 
 <img src="assets/logo.svg" alt="nlm-tiktok" width="520">
 
-**Nói chủ đề, nhận video TikTok. Bạn duyệt rồi mới đăng.**
+**Chủ đề → AI → NotebookLM → video → TikTok**
+
+Nói chủ đề, nhận video. Bạn duyệt rồi mới đăng.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-7c5cff.svg)](LICENSE)
 ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-ff4d8d.svg)
@@ -10,7 +12,7 @@
 
 <img src="assets/demo.gif" alt="Video ví dụ" width="220">
 
-*Video ví dụ do tool tạo: ["Vì sao ngáp lại lây"](assets/demo.mp4) · [bài đã đăng trên TikTok](https://tiktok.com/@mac_stidio/video/7716498941101165844)*
+*Ví dụ do tool tạo từ chủ đề "kỹ thuật đầu bút chì khi thi TOEIC": [xem video đầy đủ](assets/demo.mp4)*
 
 </div>
 
@@ -18,7 +20,7 @@ Biến một chủ đề thành video TikTok, rồi đăng lên TikTok, gần nh
 
 ## Nó làm được gì?
 
-1. **Tạo video.** Bạn đưa chủ đề, ví dụ "vì sao ngáp lại lây". [NotebookLM](https://notebooklm.google.com) của Google tìm tài liệu, rồi làm một video dọc ngắn bằng tiếng Việt, kèm sẵn caption và hashtag.
+1. **Tạo video.** Bạn đưa chủ đề, ví dụ "mẹo đầu bút chì khi thi TOEIC". [NotebookLM](https://notebooklm.google.com) của Google tìm tài liệu, rồi làm một video dọc ngắn bằng tiếng Việt, kèm sẵn caption và hashtag.
 2. **Chỉnh sửa (không bắt buộc).** Cắt bớt, đổi giọng đọc, thêm nhạc nền. Chỉ làm khi bạn yêu cầu. Mặc định video giữ nguyên như NotebookLM tạo.
 3. **Đăng.** Chọn một trong ba cách:
 

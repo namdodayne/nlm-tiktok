@@ -18,5 +18,5 @@
   <rect x="68" y="152" width="64" height="5" rx="2.5" fill="#ff4d8d" opacity=".85"/>
   <!-- wordmark -->
   <text x="176" y="112" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="64" font-weight="800" fill="url(#g)">nlm-tiktok</text>
-  <text x="180" y="148" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="22" fill="#8a8fa8">Chủ đề → video → TikTok</text>
+  <text x="180" y="148" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="19" fill="#8a8fa8">Chủ đề → AI → NotebookLM → video → TikTok</text>
 </svg>
