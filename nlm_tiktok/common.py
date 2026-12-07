@@ -41,7 +41,7 @@ def emit(obj) -> None:
 def need_tool(name: str) -> str:
     path = shutil.which(name)
     if not path:
-        raise CliError(f"Missing required tool '{name}' on PATH. See README.md > Install.")
+        raise CliError(f"Missing required tool '{name}' on PATH. See docs/TECHNICAL.md > Cài đặt.")
     return path
 
 
