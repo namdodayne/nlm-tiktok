@@ -16,7 +16,7 @@ Nói chủ đề, nhận video. Bạn duyệt rồi mới đăng.
 
 </div>
 
-Biến một chủ đề thành video TikTok, rồi đăng lên TikTok, gần như không cần tự tay làm các bước. Bạn chỉ cần nói với trợ lý AI (ví dụ Claude Code) bạn muốn video về gì.
+Biến một chủ đề thành video TikTok, rồi đăng lên TikTok, gần như không cần tự tay làm các bước. Bạn chỉ cần nói với trợ lý AI (ví dụ Antigravity, Claude Code) bạn muốn video về gì.
 
 ## Nó làm được gì?
 
@@ -38,14 +38,14 @@ Khi TikTok hoặc Google đòi đăng nhập hay CAPTCHA, tool dừng lại và 
 
 ## Bắt đầu
 
-Bạn cần máy Mac hoặc Windows và một trợ lý AI chạy được lệnh (ví dụ [Claude Code](https://claude.com/claude-code)).
+Bạn cần máy Mac hoặc Windows và một trợ lý AI chạy được lệnh (ví dụ Antigravity, [Claude Code](https://claude.com/claude-code)).
 
 1. Cài hai công cụ nền: `uv` và `ffmpeg`.
    - Mac: `brew install uv ffmpeg`
    - Windows (PowerShell): `winget install astral-sh.uv` rồi `winget install Gyan.FFmpeg`
 2. Tải thư mục này về, mở terminal trong đó và gõ `uv sync`.
 3. Đăng nhập NotebookLM một lần: `uv tool install notebooklm-py`, rồi `notebooklm login` (một cửa sổ mở ra để bạn đăng nhập Google).
-4. Cho trợ lý AI biết thư mục này là một "skill". Với Claude Code: chép hoặc tạo liên kết thư mục này vào `~/.claude/skills/nlm-tiktok`.
+4. Cho trợ lý AI biết thư mục này là một "skill". Chép hoặc tạo liên kết thư mục này vào thư mục skills của trợ lý: `~/.claude/skills/nlm-tiktok` (Claude Code) hoặc `~/.agents/skills/nlm-tiktok`. Với Antigravity và trợ lý khác, đặt vào thư mục skills theo hướng dẫn của chính trợ lý đó.
 5. Gõ `uv run nlm-tiktok doctor --for all`. Tool kiểm tra máy bạn và in đúng lệnh còn thiếu.
 
 **Chỉ cần Buffer:** vào Buffer → Settings → API, tạo key (tick quyền đọc tài khoản, đọc/ghi file, đọc/ghi bài). Chép `.env.example` thành `.env` và dán key vào sau `BUFFER_API_KEY=`. File `.env` không bao giờ được đưa lên GitHub.
